@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081631">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>星光与甜筒 · 星光回应</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ffd58a' d='M24 0Q27 22 48 24Q27 26 24 48Q21 26 0 24Q21 22 24 0'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#081631}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;color:#ffefcc;background:radial-gradient(ellipse at 50% 49%,#164272 0%,#0c2448 46%,#061128 90%);font:16px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(100%,1080px,133vh);padding: max(22px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom));text-align:center;position:relative}
+header{display:flex;align-items:center;justify-content:center;gap:1.15rem;margin:0 0 clamp(24px,4.5vh,48px)}
+h1{font:600 clamp(1.68rem,4.6vw,2.55rem)/1.25 "Songti SC","STSong","SimSun",serif;letter-spacing:.16em;text-indent:.16em;margin:0}
+header svg{width:26px;height:28px;color:#f8cc76;filter:drop-shadow(0 0 6px #ffbf6266)}
+header svg:last-child{transform:scaleX(-1)}
+section{position:relative;isolation:isolate;background:#030917;aspect-ratio:16/9;overflow:hidden;box-shadow:0 12px 45px #00052655}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#030917}
+button{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button svg{height:clamp(52px,8vw,78px);width:auto;filter:drop-shadow(0 3px 8px #0007);transition:transform .18s}
+button:active svg{transform:scale(.94)}button:focus-visible{outline:3px solid #fff3bf;outline-offset:-4px}
+[hidden]{display:none!important}
+footer{display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.4em;font-size:1rem;color:#ffe4b7;margin:clamp(24px,4.5vh,48px) 0 0}
+footer span{padding-left:.4em}footer:before,footer:after{content:'';height:1px;width:48px;background:linear-gradient(90deg,transparent,#d4af70)}footer:after{transform:scaleX(-1)}
+a{color:#ffe7bd}p{margin:18px 0 0}
+@media(min-width:620px) and (min-height:550px){main{width:min(92%,1080px,128vh)}section{border-radius:9px}}
+@media(orientation:landscape) and (max-height:550px){header,footer{display:none}main{width:min(100%,177.77vh,177.77svh);padding:0}body{background:#000}p{position:absolute;inset:auto 0 0;padding:12px;background:#081631eb;z-index:2}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg aria-hidden="true" viewBox="0 0 32 32"><path id="star" fill="currentColor" d="M20 1Q21 14 31 16Q21 18 20 31Q18 18 8 16Q18 14 20 1M5 2Q5.5 7 10 7.5Q5.5 8 5 13Q4.5 8 0 7.5Q4.5 7 5 2"/></svg>
+<h1>星光与甜筒</h1>
+<svg aria-hidden="true" viewBox="0 0 32 32"><use href="#star"/></svg>
+</header>
+<section aria-label="视频播放器">
+<video id="film" controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg" width="1280" height="720" src="starlight-v1.mp4" aria-label="星光与甜筒 · 星光回应">请<a href="starlight-v1.mp4">打开视频</a>观看。</video>
+<button id="start" type="button" hidden aria-label="播放短片">
+<svg aria-hidden="true" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#0a1b3c" fill-opacity=".72" stroke="#fff0ce" stroke-width="2"/><path d="M29 22.5Q27 21.5 27 24.5V47.5Q27 50.5 29 49.5L51 37.5Q53.5 36 51 34.5Z" fill="#fff4d5"/></svg>
+</button>
+</section>
+<p id="retry" hidden><a href="starlight-v1.mp4">直接打开视频</a></p>
+<footer><span>星光回应</span></footer>
+</main>
+<script>
+const v=document.querySelector('video'),b=document.querySelector('button'),retry=document.getElementById('retry');
+function cover(){v.controls=false;b.hidden=false;if(v.ended)b.setAttribute('aria-label','重新播放')}
+function show(){b.hidden=true;v.controls=true}
+function fallback(){show();retry.hidden=false}
+b.addEventListener('click',function(){
+  show();
+  if(v.ended)v.currentTime=0;
+  try{const play=v.play();if(play&&play.catch)play.catch(fallback)}catch(e){fallback()}
+});
+v.addEventListener('play',show);
+v.addEventListener('playing',()=>{retry.hidden=true});
+v.addEventListener('ended',cover);
+v.addEventListener('error',fallback);
+if(v.error)fallback();else cover();
+</script>
+</body>
+</html>
